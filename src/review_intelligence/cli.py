@@ -1,14 +1,16 @@
-"""Command-line interface: `review-intel analyze` and `review-intel check`."""
+"""Command-line interface: `review-intel analyze`, `review-intel eval` and `review-intel check`."""
 
 from __future__ import annotations
 
 import logging
 from pathlib import Path
 
+import pandas as pd
 import typer
 
 from .analyzer import ReviewAnalysis, ReviewAnalyzer
-from .config import DEFAULT_TAXONOMY_PATH, Settings
+from .config import DEFAULT_GOLDEN_PATH, DEFAULT_TAXONOMY_PATH, Settings
+from .evaluation import evaluate, load_golden, write_report
 from .excel_io import read_reviews, write_results
 from .llm import LLMClient
 from .taxonomy import load_taxonomy
@@ -43,6 +45,22 @@ def analyze(
     write_results(analyses, output)
     counts = {s: sum(1 for a in analyses if a.status == s) for s in ("Success", "Partial", "Failed")}
     typer.echo(f"Done. {counts} -> {output}")
+
+
+@app.command(name="eval")
+def eval_(
+    results: Path = typer.Option(..., "--results", "-r", exists=True, dir_okay=False, help="Output Excel produced by `analyze`"),
+    golden: Path = typer.Option(DEFAULT_GOLDEN_PATH, "--golden", "-g", exists=True, help="Golden expectations YAML"),
+    out_dir: Path = typer.Option(Path("eval"), "--out", help="Where report.json and REPORT.md are written"),
+) -> None:
+    """Score a run output against the golden set (no model needed)."""
+    sheets = pd.read_excel(results, sheet_name=["Review Summary", "Attribute Sentiment"])
+    report = evaluate(sheets["Review Summary"], sheets["Attribute Sentiment"], load_golden(golden))
+    for key, value in report.metrics.items():
+        typer.echo(f"{key:<30} {value:.1%}" if isinstance(value, float) else f"{key:<30} {value}")
+    for miss in report.misses:
+        typer.echo(f"  miss: {miss}")
+    typer.echo(f"Report -> {write_report(report, out_dir, str(results))}")
 
 
 @app.command()

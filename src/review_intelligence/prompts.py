@@ -67,6 +67,7 @@ TASK (attribute-level analysis):
 2. If the review clearly discusses something important that is not in the list, add it with group "Other".
 3. Do NOT include attributes that the review does not mention. Never assume a sentiment for unmentioned attributes.
 4. Classify each included attribute independently as Positive, Negative, Neutral or Mixed, based only on what the review says about that attribute.
+   Praise for speed or quickness ("service was quick") is Positive for the waiting-time / speed attribute; a delay or queue complaint is Negative. Neutral is only for a plain factual mention with no judgement.
 5. For each attribute give: a confidence score (0 to 1), a short customer_feedback paraphrase, a verbatim evidence quote from the review, an importance (High / Medium / Low) based on how strongly the customer emphasised it, and a recommended_improvement (empty string when the sentiment is Positive).
 6. Use the exact attribute names from the list where they apply.
 

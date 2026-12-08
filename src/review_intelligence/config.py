@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TAXONOMY_PATH = PACKAGE_ROOT / "config" / "attributes.yaml"
+DEFAULT_GOLDEN_PATH = PACKAGE_ROOT / "eval" / "golden.yaml"
 
 
 @dataclass(frozen=True)

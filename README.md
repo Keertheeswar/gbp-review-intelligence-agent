@@ -42,9 +42,12 @@ Input Excel ──▶ read_reviews ──▶ ReviewAnalyzer ──▶ write_resu
 gbp-review-intelligence-agent/
 ├── app.py                      Streamlit UI (bulk Excel + single review)
 ├── config/attributes.yaml      Category → parent attribute → attributes; brand custom attributes
-├── samples/reviews_input.xlsx  15 sample reviews (restaurant, QSR, pharmacy, hospital, NBFC, bank, retail, auto, preschool; Tamil + Hindi; star-only; empty)
+├── samples/reviews_input.xlsx  16 sample reviews (restaurant, QSR, pharmacy, hospital, NBFC, bank, retail, auto, preschool; Tamil + Hindi; star-only; empty; prompt injection)
 ├── samples/reviews_output.xlsx Report generated from the sample input with qwen2.5:7b
-├── scripts/make_sample_input.py
+├── eval/golden.yaml            Hand-written expected outcomes for the sample reviews
+├── eval/semeval/               40 real restaurant review sentences + human labels from SemEval-2014 Task 4 (public ABSA benchmark)
+├── eval/REPORT.md, dashboard.html  Scores of the committed sample run; tests + lint + eval on one page
+├── scripts/make_sample_input.py · make_semeval_golden.py · dashboard.py
 ├── src/review_intelligence/
 │   ├── config.py     Settings from .env (LLM endpoint, model, retries)
 │   ├── llm.py        OpenAI-compatible client → validated pydantic JSON
@@ -55,8 +58,9 @@ gbp-review-intelligence-agent/
 │   ├── analyzer.py   Two-level analysis, per-review error isolation, batch runner
 │   ├── aggregate.py  Recurring attributes (brand-wide and per location)
 │   ├── excel_io.py   Excel reading/validation and 4-sheet report writing
-│   └── cli.py        `review-intel analyze` / `review-intel check`
-└── tests/            35 unit tests (no LLM needed)
+│   ├── evaluation.py Golden-set scoring (sentiment accuracy, attribute recall, attribute sentiment accuracy)
+│   └── cli.py        `review-intel analyze` / `eval` / `check`
+└── tests/            42 unit tests (no LLM needed)
 ```
 
 ## Setup
@@ -119,9 +123,30 @@ The second tab analyses a single pasted review for quick demos.
 ### Tests
 
 ```bash
-pytest        # 35 tests, uses a fake LLM, runs in <1 s
+pytest        # 42 tests, uses a fake LLM, runs in <1 s
 pip install ruff && ruff check .   # lint (config in pyproject.toml)
 ```
+
+### Evaluation against golden sets
+
+Two golden sets, both model-free to score:
+
+| Set | Source | Size | What it checks |
+|---|---|---|---|
+| `eval/golden.yaml` | hand-written from the sample reviews | 16 | overall sentiment, required attributes + sentiment (parent-group or attribute level), status per row, prompt-injection resistance (R116) |
+| `eval/semeval/` | **SemEval-2014 Task 4** restaurant gold test set (Pontiki et al.), sampled by `scripts/make_semeval_golden.py` | 40 sentences, 1,025-label corpus | real reviews with human aspect-category labels (food / service / ambience / price → Food / Service / Environment / Value), `conflict` → Mixed |
+
+```bash
+review-intel eval --results samples/reviews_output.xlsx                       # -> eval/REPORT.md + report.json
+review-intel analyze -i eval/semeval/reviews_input.xlsx -o eval/semeval/output.xlsx
+review-intel eval --results eval/semeval/output.xlsx --golden eval/semeval/golden.yaml --out eval/semeval
+python scripts/dashboard.py --report eval/report.json --report eval/semeval/report.json   # runs pytest + ruff, writes eval/dashboard.html
+```
+
+Metrics: sentiment accuracy, attribute recall (expected attribute found), attribute sentiment accuracy
+(found with the right polarity), status accuracy, rating-consistency rate, and a list of every miss so a
+reviewer can see exactly where the model disagrees with the labels. The committed `eval/REPORT.md` is the
+score of the committed `samples/reviews_output.xlsx`.
 
 ## Input Excel
 

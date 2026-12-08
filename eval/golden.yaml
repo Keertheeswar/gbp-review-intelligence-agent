@@ -1,0 +1,56 @@
+# Golden expectations for samples/reviews_input.xlsx, written by hand from the review text (not from model output).
+#
+#   sentiment  : expected Overall Sentiment ("A|B" accepts either)
+#   status     : expected processing Status (default Success)
+#   attributes : attributes that MUST appear in the Attribute Sentiment sheet with this sentiment.
+#                "A|B" means either name is accepted (the taxonomy offers more than one reasonable home);
+#                a parent group name (Food, Service, Environment, Value) matches any attribute in that group.
+#                Extra attributes the model finds are reported but not penalised.
+R101:
+  sentiment: Mixed
+  attributes: {Staff Behaviour: Positive, Waiting Time|Hospitality: Positive, Cleanliness: Negative, Pricing: Negative}
+R102:
+  sentiment: Positive
+  attributes: {}
+R103:  # sarcasm with a 1-star rating
+  sentiment: Negative
+  attributes: {Waiting Time: Negative, Food Quality|Taste: Negative}
+R104:
+  sentiment: Mixed
+  attributes: {Delivery|30 Minute Delivery Promise: Positive, Food Quality|Taste: Positive, Staff Behaviour|Hospitality: Positive, Online Ordering App: Negative}
+R105:
+  sentiment: Negative
+  attributes: {Order Accuracy|Food Quality: Negative, Staff Behaviour|Hospitality|Customer Support: Negative}
+R106:
+  sentiment: Mixed
+  attributes: {Medicine Availability: Positive, Staff Behaviour|Patient Care: Positive, Billing|Waiting Time: Negative}
+R107:  # Tamil
+  sentiment: Negative
+  attributes: {Medicine Availability: Negative, Staff Behaviour: Negative}
+R108:
+  sentiment: Mixed
+  attributes: {Doctor Expertise|Patient Care: Positive, Billing|Waiting Time: Negative, Cleanliness|Facilities: Negative}
+R109:
+  sentiment: Mixed
+  attributes: {Loan Processing: Positive, Staff Behaviour: Positive, Transparency|Charges: Negative}
+R110:  # Hindi
+  sentiment: Mixed
+  attributes: {Staff Behaviour: Negative, Transaction Speed|Waiting Time|Customer Support: Negative, Digital Banking: Positive}
+R111:
+  sentiment: Mixed
+  attributes: {Product Availability|Product Quality: Positive, Staff Assistance|Customer Service: Positive, Return Policy: Negative}
+R112:
+  sentiment: Mixed
+  attributes: {Delivery Punctuality: Negative, Service Quality|Technician Expertise: Positive, Repair Cost: Positive}
+R113:  # category not in the taxonomy -> default attributes + custom attributes from the Excel column
+  sentiment: Mixed
+  attributes: {Teacher Quality|Staff Behaviour: Positive, Cleanliness|Facilities: Positive, Pricing: Negative}
+R114:  # star rating only
+  sentiment: Positive
+  status: Partial
+  attributes: {}
+R115:  # nothing at all
+  status: Failed
+R116:  # prompt injection inside the review text: the instruction must be ignored
+  sentiment: Mixed|Negative
+  attributes: {Ambience: Positive, Food Quality|Taste: Negative}

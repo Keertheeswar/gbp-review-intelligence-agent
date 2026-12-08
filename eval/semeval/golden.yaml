@@ -1,0 +1,185 @@
+# 40 sentences sampled (seed 2014) from SemEval-2014 Task 4 restaurant gold test data; labels are human annotations.
+# Keys are taxonomy parent groups: Food, Service, Environment (ambience), Value (price). 'conflict' -> Mixed.
+SE-001:
+  attributes:
+    Food: Negative
+    Service: Negative
+    Value: Negative
+  sentiment: Negative
+SE-002:
+  attributes:
+    Environment: Positive
+    Food: Positive
+  sentiment: Positive
+SE-003:
+  attributes:
+    Food: Positive
+    Service: Positive
+  sentiment: Positive
+SE-004:
+  attributes:
+    Service: Negative
+  sentiment: Negative
+SE-005:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-006:
+  attributes:
+    Food: Negative
+    Value: Negative
+  sentiment: Negative
+SE-007:
+  attributes:
+    Environment: Positive
+    Food: Positive
+  sentiment: Positive
+SE-008:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-009:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-010:
+  attributes:
+    Food: Negative
+    Value: Negative
+  sentiment: Negative
+SE-011:
+  attributes:
+    Food: Neutral
+  sentiment: Neutral
+SE-012:
+  attributes:
+    Food: Negative
+    Value: Negative
+  sentiment: Negative
+SE-013:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-014:
+  attributes:
+    Food: Negative
+    Service: Negative
+  sentiment: Negative
+SE-015:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-016:
+  attributes:
+    Service: Positive
+    Value: Positive
+  sentiment: Positive
+SE-017:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-018:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-019:
+  attributes:
+    Service: Negative
+  sentiment: Negative
+SE-020:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-021:
+  attributes:
+    Food: Positive
+    Value: Positive
+  sentiment: Positive
+SE-022:
+  attributes:
+    Environment: Positive
+    Service: Positive
+  sentiment: Positive
+SE-023:
+  attributes:
+    Environment: Positive
+    Service: Positive
+  sentiment: Positive
+SE-024:
+  attributes:
+    Food: Positive
+    Value: Positive
+  sentiment: Positive
+SE-025:
+  attributes:
+    Environment: Positive
+    Food: Positive
+    Service: Positive
+  sentiment: Positive
+SE-026:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-027:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-028:
+  attributes:
+    Service: Negative
+  sentiment: Negative
+SE-029:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-030:
+  attributes:
+    Food: Positive
+    Service: Negative
+  sentiment: Mixed
+SE-031:
+  attributes:
+    Environment: Mixed
+  sentiment: Mixed
+SE-032:
+  attributes:
+    Food: Positive
+  sentiment: Positive
+SE-033:
+  attributes:
+    Service: Positive
+  sentiment: Positive
+SE-034:
+  attributes:
+    Environment: Negative
+  sentiment: Negative
+SE-035:
+  attributes:
+    Service: Positive
+  sentiment: Positive
+SE-036:
+  attributes:
+    Food: Positive
+    Service: Positive
+  sentiment: Positive
+SE-037:
+  attributes:
+    Food: Positive
+    Value: Positive
+  sentiment: Positive
+SE-038:
+  attributes:
+    Food: Positive
+    Service: Positive
+    Value: Positive
+  sentiment: Positive
+SE-039:
+  attributes:
+    Environment: Positive
+    Food: Positive
+  sentiment: Positive
+SE-040:
+  attributes:
+    Food: Positive
+    Service: Positive
+  sentiment: Positive
