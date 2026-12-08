@@ -1,0 +1,37 @@
+"""Runtime settings, loaded from environment variables (optionally via a .env file)."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_TAXONOMY_PATH = PACKAGE_ROOT / "config" / "attributes.yaml"
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Connection settings for any OpenAI-compatible chat endpoint (Ollama by default)."""
+
+    base_url: str = "http://localhost:11434/v1"
+    api_key: str = "ollama"
+    model: str = "qwen2.5:7b"
+    timeout_seconds: float = 180.0
+    max_retries: int = 3
+    temperature: float = 0.2
+
+    @classmethod
+    def from_env(cls, env_file: str | Path | None = None) -> "Settings":
+        """Build settings from the environment. Values in a .env file never override real env vars."""
+        load_dotenv(env_file)
+        return cls(
+            base_url=os.getenv("LLM_BASE_URL", cls.base_url),
+            api_key=os.getenv("LLM_API_KEY", cls.api_key),
+            model=os.getenv("LLM_MODEL", cls.model),
+            timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", cls.timeout_seconds)),
+            max_retries=int(os.getenv("LLM_MAX_RETRIES", cls.max_retries)),
+            temperature=float(os.getenv("LLM_TEMPERATURE", cls.temperature)),
+        )

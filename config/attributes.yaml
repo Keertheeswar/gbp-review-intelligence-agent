@@ -1,0 +1,127 @@
+# Attribute taxonomy used for attribute-level sentiment analysis.
+#
+# categories.<key>:
+#   display_name : label written to the output ("Attribute Category" column)
+#   aliases      : lower-case keywords; a review's "Business Category" is matched against them
+#   attributes   : { Parent Attribute: [Attribute, ...] }  -> a two-level hierarchy
+#
+# brands.<Brand Name>.custom_attributes : extra { Parent: [Attribute] } groups merged in for that brand.
+# Reviews may also carry a "Custom Attributes" column (comma separated) for ad-hoc attributes.
+#
+# The LLM only classifies attributes that are actually mentioned in a review, and may add a new
+# attribute (parent "Other") when the review clearly talks about something not listed here.
+
+categories:
+  restaurant:
+    display_name: Restaurant / Hotel
+    aliases: [restaurant, hotel, cafe, café, food, dining, qsr, bakery, pizza, biryani, bar, canteen, eatery, kitchen, sweets]
+    attributes:
+      Food:
+        - Food Quality
+        - Taste
+        - Portion Size
+      Service:
+        - Staff Behaviour
+        - Hospitality
+        - Waiting Time
+        - Delivery
+      Environment:
+        - Ambience
+        - Cleanliness
+      Value:
+        - Pricing
+
+  healthcare:
+    display_name: Hospital / Healthcare
+    aliases: [hospital, healthcare, clinic, pharmacy, diagnostic, lab, doctor, dental, medical, nursing, physiotherapy, eye care]
+    attributes:
+      Clinical:
+        - Doctor Expertise
+        - Treatment Quality
+        - Patient Care
+      Service:
+        - Staff Behaviour
+        - Waiting Time
+        - Appointment Management
+      Environment:
+        - Cleanliness
+        - Facilities
+      Value:
+        - Billing
+
+  retail:
+    display_name: Retail / Shopping
+    aliases: [retail, shopping, store, shop, showroom, mall, supermarket, grocery, fashion, footwear, electronics, jewellery, jewelry, furniture]
+    attributes:
+      Product:
+        - Product Quality
+        - Product Availability
+      Service:
+        - Staff Assistance
+        - Billing Speed
+        - Customer Service
+        - Return Policy
+      Environment:
+        - Store Cleanliness
+      Value:
+        - Pricing
+        - Offers
+
+  banking:
+    display_name: Banking / Financial Services
+    aliases: [bank, banking, finance, financial, nbfc, loan, insurance, credit, atm, branch, gold loan, mutual fund]
+    attributes:
+      Service:
+        - Staff Behaviour
+        - Transaction Speed
+        - Customer Support
+        - Issue Resolution
+      Products:
+        - Loan Processing
+        - Digital Banking
+      Trust:
+        - Transparency
+        - Charges
+
+  automobile:
+    display_name: Automobile / Service Center
+    aliases: [automobile, automotive, car, bike, vehicle, service center, service centre, garage, dealership, motors, tyre, tire, two wheeler]
+    attributes:
+      Workmanship:
+        - Service Quality
+        - Technician Expertise
+        - Vehicle Condition
+      Service:
+        - Delivery Punctuality
+        - Staff Behaviour
+        - Customer Support
+      Value:
+        - Repair Cost
+        - Spare Parts Availability
+
+default:
+  display_name: General Business
+  attributes:
+    Service:
+      - Staff Behaviour
+      - Service Quality
+      - Waiting Time
+      - Customer Support
+    Environment:
+      - Cleanliness
+      - Facilities
+    Value:
+      - Pricing
+
+brands:
+  # Example of brand-specific configuration (requirement: "Allow brands to configure custom attributes").
+  Apollo Pharmacy:
+    custom_attributes:
+      Brand Specific:
+        - Medicine Availability
+        - Home Delivery
+  Domino's:
+    custom_attributes:
+      Brand Specific:
+        - 30 Minute Delivery Promise
+        - Order Accuracy
