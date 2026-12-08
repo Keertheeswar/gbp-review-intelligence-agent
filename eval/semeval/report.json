@@ -1,0 +1,501 @@
+{
+  "source": "eval/semeval/output.xlsx",
+  "metrics": {
+    "reviews_scored": 40,
+    "sentiment_accuracy": 0.9,
+    "attribute_recall": 0.841,
+    "attribute_sentiment_accuracy": 0.925,
+    "status_accuracy": 1.0,
+    "rating_consistent_rate": 1.0,
+    "misses": 18
+  },
+  "rows": [
+    {
+      "review_id": "SE-001",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 4,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-002",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-003",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-004",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-005",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-006",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food (Negative) not found"
+      ]
+    },
+    {
+      "review_id": "SE-007",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-008",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-009",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-010",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Value (Negative) not found"
+      ]
+    },
+    {
+      "review_id": "SE-011",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Neutral",
+      "sentiment": "Positive",
+      "sentiment_ok": false,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-012",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food (Negative) not found"
+      ]
+    },
+    {
+      "review_id": "SE-013",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-014",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-015",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Food: Mixed, expected Positive"
+      ]
+    },
+    {
+      "review_id": "SE-016",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-017",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-018",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Mixed",
+      "sentiment_ok": false,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food: Mixed, expected Positive"
+      ]
+    },
+    {
+      "review_id": "SE-019",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-020",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-021",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-022",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": [
+        "Environment (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-023",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-024",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 4,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-025",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Food: Mixed, expected Positive",
+        "Service (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-026",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-027",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-028",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-029",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-030",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Negative",
+      "sentiment_ok": false,
+      "attributes_expected": 2,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Food (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-031",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Positive",
+      "sentiment_ok": false,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Environment: Positive, expected Mixed"
+      ]
+    },
+    {
+      "review_id": "SE-032",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-033",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-034",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": [
+        "Environment (Negative) not found"
+      ]
+    },
+    {
+      "review_id": "SE-035",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 1,
+      "attributes_found": 1,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-036",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-037",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": [
+        "Value (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "SE-038",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-039",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "SE-040",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    }
+  ],
+  "misses": [
+    "SE-006: Food (Negative) not found",
+    "SE-007: Food (Positive) not found",
+    "SE-010: Value (Negative) not found",
+    "SE-011: sentiment Positive, expected Neutral",
+    "SE-012: Food (Negative) not found",
+    "SE-013: Food (Positive) not found",
+    "SE-015: Food: Mixed, expected Positive",
+    "SE-018: sentiment Mixed, expected Positive",
+    "SE-018: Food: Mixed, expected Positive",
+    "SE-022: Environment (Positive) not found",
+    "SE-025: Food: Mixed, expected Positive",
+    "SE-025: Service (Positive) not found",
+    "SE-030: sentiment Negative, expected Mixed",
+    "SE-030: Food (Positive) not found",
+    "SE-031: sentiment Positive, expected Mixed",
+    "SE-031: Environment: Positive, expected Mixed",
+    "SE-034: Environment (Negative) not found",
+    "SE-037: Value (Positive) not found"
+  ]
+}

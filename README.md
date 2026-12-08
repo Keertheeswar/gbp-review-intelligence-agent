@@ -144,6 +144,13 @@ review-intel eval --results eval/semeval/output.xlsx --golden eval/semeval/golde
 python scripts/dashboard.py --report eval/report.json --report eval/semeval/report.json   # runs pytest + ruff, writes eval/dashboard.html
 ```
 
+Results of the committed runs (`gemma3:4b` on CPU, see `eval/REPORT.md` and `eval/semeval/REPORT.md` for every miss):
+
+| Golden set | Rows | Sentiment accuracy | Attribute recall | Attribute sentiment accuracy | Status accuracy |
+|---|---|---|---|---|---|
+| Hand-written sample (incl. Tamil, Hindi, sarcasm, prompt injection) | 16 | 86.7% | 86.5% | 93.8% | 100% |
+| SemEval-2014 restaurant gold (human labels) | 40 | 90.0% | 84.1% | 92.5% | 100% |
+
 Metrics: sentiment accuracy, attribute recall (expected attribute found), attribute sentiment accuracy
 (found with the right polarity), status accuracy, rating-consistency rate, and a list of every miss so a
 reviewer can see exactly where the model disagrees with the labels. The committed `eval/REPORT.md` is the
