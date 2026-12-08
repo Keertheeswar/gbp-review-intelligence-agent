@@ -60,7 +60,7 @@ gbp-review-intelligence-agent/
 │   ├── excel_io.py   Excel reading/validation and 4-sheet report writing
 │   ├── evaluation.py Golden-set scoring (sentiment accuracy, attribute recall, attribute sentiment accuracy)
 │   └── cli.py        `review-intel analyze` / `eval` / `check`
-└── tests/            42 unit tests (no LLM needed)
+└── tests/            46 unit tests (no LLM needed)
 ```
 
 ## Setup
@@ -124,7 +124,7 @@ The second tab analyses a single pasted review for quick demos.
 ### Tests
 
 ```bash
-pytest        # 42 tests, uses a fake LLM, runs in <1 s
+pytest        # 46 tests, uses a fake LLM, runs in <1 s
 pip install ruff && ruff check .   # lint (config in pyproject.toml)
 ```
 
