@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
 from typing import IO
 
@@ -32,12 +33,7 @@ LOCATION_SHEET = "Attributes by Location"
 
 def read_reviews(source: str | Path | IO[bytes]) -> list[ReviewInput]:
     """Read the input Excel (first sheet) into ReviewInput rows, validating required columns."""
-    frame = pd.read_excel(source, dtype=str)
-    frame.columns = [str(c).strip().lower() for c in frame.columns]
-    missing = [c for c in REQUIRED_COLUMNS if c not in frame.columns]
-    if missing:
-        raise ValueError(f"input file is missing required column(s): {', '.join(missing)}")
-    frame = frame.rename(columns=INPUT_COLUMNS).fillna("")
+    frame = _load_sheet(source)
 
     reviews: list[ReviewInput] = []
     for row in frame.to_dict(orient="records"):
@@ -55,6 +51,27 @@ def read_reviews(source: str | Path | IO[bytes]) -> list[ReviewInput]:
             )
         )
     return reviews
+
+
+def _load_sheet(source: str | Path | IO[bytes]) -> pd.DataFrame:
+    """Read the first sheet, normalise headers, drop blank rows and validate the Review ID column."""
+    frame = pd.read_excel(source, dtype=str).dropna(how="all")  # blank rows left by hand-editing are ignored
+    frame.columns = [str(c).strip().lower() for c in frame.columns]
+    duplicate_headers = sorted(c for c, n in Counter(frame.columns).items() if n > 1)
+    if duplicate_headers:
+        raise ValueError(f"duplicate column header(s): {', '.join(duplicate_headers)}")
+    missing = [c for c in REQUIRED_COLUMNS if c not in frame.columns]
+    if missing:
+        raise ValueError(f"input file is missing required column(s): {', '.join(missing)}")
+    frame = frame.rename(columns=INPUT_COLUMNS).fillna("")
+    ids = [str(v).strip() for v in frame["review_id"]]
+    for position, review_id in enumerate(ids):
+        if not review_id:
+            raise ValueError(f"row {int(frame.index[position]) + 2} has an empty Review ID")  # +2: header row and 1-based rows
+    duplicate_ids = sorted(i for i, n in Counter(ids).items() if n > 1)
+    if duplicate_ids:
+        raise ValueError(f"duplicate Review ID(s): {', '.join(duplicate_ids)}")
+    return frame
 
 
 def _to_rating(value: object) -> float | None:
@@ -144,8 +161,13 @@ def write_results(analyses: list[ReviewAnalysis], target: str | Path | IO[bytes]
 
 
 def _autosize(sheet, frame: pd.DataFrame, max_width: int = 60) -> None:  # noqa: ANN001 - openpyxl worksheet
+    """Set readable column widths and make sure no cell is interpreted as a formula."""
     from openpyxl.utils import get_column_letter
 
     for index, column in enumerate(frame.columns, start=1):
         longest = max([len(str(column))] + [len(str(v)) for v in frame[column].head(200)])
         sheet.column_dimensions[get_column_letter(index)].width = min(max_width, longest + 2)
+    for row in sheet.iter_rows():
+        for cell in row:
+            if cell.data_type == "f":  # review text or model output beginning with '=' must stay text, never a formula
+                cell.data_type = "s"

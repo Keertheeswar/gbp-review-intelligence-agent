@@ -56,7 +56,7 @@ gbp-review-intelligence-agent/
 │   ├── aggregate.py  Recurring attributes (brand-wide and per location)
 │   ├── excel_io.py   Excel reading/validation and 4-sheet report writing
 │   └── cli.py        `review-intel analyze` / `review-intel check`
-└── tests/            19 unit tests (no LLM needed)
+└── tests/            35 unit tests (no LLM needed)
 ```
 
 ## Setup
@@ -119,7 +119,7 @@ The second tab analyses a single pasted review for quick demos.
 ### Tests
 
 ```bash
-pytest        # 19 tests, uses a fake LLM, runs in <1 s
+pytest        # 35 tests, uses a fake LLM, runs in <1 s
 ```
 
 ## Input Excel
@@ -191,6 +191,17 @@ instead of being lost.
   that row with a status and reason.
 - **Scale path.** `--workers N` parallelises calls against a cloud endpoint. For very large files the same
   `analyze_many` can be driven by a queue worker; the pipeline has no shared mutable state.
+
+## Security and safety
+
+- **Untrusted input.** Review text may contain instructions aimed at the model; the system prompt marks
+  it as untrusted content to analyse, never to obey, and the output is constrained to a typed JSON schema
+  that is validated in code.
+- **No formula injection.** Every cell written to Excel is forced to text, so a review such as
+  `=HYPERLINK(...)` opens as plain text, never as a live formula.
+- **Input validation.** Blank or duplicate Review IDs are rejected before any model call.
+- **No secrets in the repo.** `.env` is git-ignored; the API key is only sent to the configured endpoint.
+- **Failure isolation.** A model error on one review never aborts the batch or leaks into another row.
 
 ## Limitations
 

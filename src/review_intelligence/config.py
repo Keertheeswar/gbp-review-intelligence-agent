@@ -23,6 +23,12 @@ class Settings:
     max_retries: int = 3
     temperature: float = 0.2
 
+    def __post_init__(self) -> None:
+        if self.max_retries < 1:
+            raise ValueError("LLM_MAX_RETRIES must be at least 1")
+        if self.timeout_seconds <= 0:
+            raise ValueError("LLM_TIMEOUT_SECONDS must be positive")
+
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> "Settings":
         """Build settings from the environment. Values in a .env file never override real env vars."""

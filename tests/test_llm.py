@@ -1,0 +1,70 @@
+"""LLM client behaviour with simulated API responses (no network)."""
+
+import httpx
+import pytest
+from openai import APIConnectionError, AuthenticationError, InternalServerError, RateLimitError
+from pydantic import BaseModel
+
+from review_intelligence.config import Settings
+from review_intelligence.llm import LLMClient, LLMError, extract_json, is_retryable
+
+
+class Pong(BaseModel):
+    ok: bool
+
+
+def _status_error(cls, code: int):
+    response = httpx.Response(code, request=httpx.Request("POST", "http://test/v1/chat/completions"))
+    return cls("simulated", response=response, body=None)
+
+
+@pytest.fixture
+def client(monkeypatch) -> LLMClient:
+    monkeypatch.setattr("review_intelligence.llm.time.sleep", lambda _: None)
+    return LLMClient(Settings(max_retries=3))
+
+
+def test_retry_classification() -> None:
+    assert is_retryable(APIConnectionError(request=httpx.Request("POST", "http://test")))
+    assert is_retryable(_status_error(RateLimitError, 429))
+    assert is_retryable(_status_error(InternalServerError, 503))
+    assert not is_retryable(_status_error(AuthenticationError, 401))
+
+
+def test_non_retryable_error_fails_immediately(client: LLMClient, monkeypatch) -> None:
+    calls = []
+    monkeypatch.setattr(client, "_chat", lambda messages: calls.append(1) or (_ for _ in ()).throw(_status_error(AuthenticationError, 401)))
+    with pytest.raises(LLMError, match="request rejected"):
+        client.complete_json("sys", "user", Pong)
+    assert len(calls) == 1
+
+
+def test_transient_errors_are_retried_then_reported(client: LLMClient, monkeypatch) -> None:
+    calls = []
+    monkeypatch.setattr(client, "_chat", lambda messages: calls.append(1) or (_ for _ in ()).throw(_status_error(InternalServerError, 502)))
+    with pytest.raises(LLMError, match="failed after 3 attempts"):
+        client.complete_json("sys", "user", Pong)
+    assert len(calls) == 3
+
+
+def test_invalid_json_is_corrected_on_retry(client: LLMClient, monkeypatch) -> None:
+    replies = iter(["not json at all", '```json\n{"ok": "maybe"}\n```', '{"ok": true}'])
+    seen_messages = []
+    monkeypatch.setattr(client, "_chat", lambda messages: seen_messages.append(list(messages)) or next(replies))
+    assert client.complete_json("sys", "user", Pong).ok is True
+    assert len(seen_messages) == 3
+    assert seen_messages[-1][-1]["role"] == "user" and "not valid" in seen_messages[-1][-1]["content"]
+    assert seen_messages[0][0]["content"].startswith("sys") and "JSON schema" in seen_messages[0][0]["content"]
+
+
+def test_extract_json_tolerates_chatter() -> None:
+    assert extract_json('Sure! {"a": {"b": 1}} hope this helps') == '{"a": {"b": 1}}'
+    with pytest.raises(ValueError):
+        extract_json("no braces here")
+
+
+def test_settings_validation() -> None:
+    with pytest.raises(ValueError, match="LLM_MAX_RETRIES"):
+        Settings(max_retries=0)
+    with pytest.raises(ValueError, match="LLM_TIMEOUT_SECONDS"):
+        Settings(timeout_seconds=0)
