@@ -43,7 +43,7 @@ gbp-review-intelligence-agent/
 ├── app.py                      Streamlit UI (bulk Excel + single review)
 ├── config/attributes.yaml      Category → parent attribute → attributes; brand custom attributes
 ├── samples/reviews_input.xlsx  16 sample reviews (restaurant, QSR, pharmacy, hospital, NBFC, bank, retail, auto, preschool; Tamil + Hindi; star-only; empty; prompt injection)
-├── samples/reviews_output.xlsx Report generated from the sample input with qwen2.5:7b
+├── samples/reviews_output.xlsx Report generated from the sample input with gemma3:4b
 ├── eval/golden.yaml            Hand-written expected outcomes for the sample reviews
 ├── eval/semeval/               40 real restaurant review sentences + human labels from SemEval-2014 Task 4 (public ABSA benchmark)
 ├── eval/REPORT.md, dashboard.html  Scores of the committed sample run; tests + lint + eval on one page
@@ -78,14 +78,15 @@ cp .env.example .env
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh     # https://ollama.com/download
-ollama pull qwen2.5:7b                              # ~4.7 GB, runs on CPU (16 GB RAM is enough)
+ollama pull gemma3:4b                               # ~3.3 GB, runs on CPU (8 GB RAM is enough)
 ollama serve                                         # if not already running as a service
-review-intel check                                   # -> OK: qwen2.5:7b @ http://localhost:11434/v1
+review-intel check                                   # -> OK: gemma3:4b @ http://localhost:11434/v1
 ```
 
-`qwen2.5:7b` was chosen because it follows JSON schemas reliably and handles Hindi/Tamil.
-On a 12-core CPU without a GPU it takes roughly 30–60 s per review (two LLM calls).
-For a faster demo use `LLM_MODEL=qwen2.5:3b`.
+`gemma3:4b` was chosen after comparing it with `qwen2.5:7b` on the sample reviews: it follows the JSON
+schema (Ollama enforces it with a grammar), reads Hindi and Tamil correctly and is about twice as fast.
+On a 12-core CPU without a GPU it takes roughly 60–90 s per review (two LLM calls). Any larger model
+or a cloud model (Option B) only improves the scores in `eval/REPORT.md`.
 
 ### Option B — any OpenAI-compatible cloud API
 
