@@ -10,3 +10,4 @@ dist/
 .streamlit/
 *.tmp.xlsx
 ~$*.xlsx
+eval/pytest.xml
