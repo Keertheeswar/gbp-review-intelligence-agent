@@ -7,7 +7,12 @@ from conftest import FakeLLM
 from review_intelligence.aggregate import attributes_by_location, recurring_attributes
 from review_intelligence.analyzer import ReviewAnalyzer
 from review_intelligence.excel_io import (
-    ATTRIBUTE_SHEET, LOCATION_SHEET, RECURRING_SHEET, SUMMARY_SHEET, read_reviews, write_results,
+    ATTRIBUTE_SHEET,
+    LOCATION_SHEET,
+    RECURRING_SHEET,
+    SUMMARY_SHEET,
+    read_reviews,
+    write_results,
 )
 
 

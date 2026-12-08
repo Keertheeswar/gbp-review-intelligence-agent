@@ -53,7 +53,7 @@ def check(env_file: Path | None = typer.Option(None, "--env-file", help=".env fi
         LLMClient(settings).ping()
     except Exception as exc:  # noqa: BLE001
         typer.echo(f"FAILED: {settings.model} @ {settings.base_url}: {exc}", err=True)
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from None
     typer.echo(f"OK: {settings.model} @ {settings.base_url}")
 
 

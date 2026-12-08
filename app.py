@@ -53,7 +53,7 @@ with bulk_tab:
         c3.metric("Partial / Failed", int((summary["Status"] != "Success").sum()))
         c4.metric("Attribute rows", len(sheets["Attribute Sentiment"]))
         st.download_button("Download report (.xlsx)", st.session_state["report"], "review_intelligence_report.xlsx")
-        for name, tab in zip(sheets, st.tabs(list(sheets))):
+        for name, tab in zip(sheets, st.tabs(list(sheets)), strict=True):
             tab.dataframe(sheets[name], width="stretch", hide_index=True)
 
 with single_tab:

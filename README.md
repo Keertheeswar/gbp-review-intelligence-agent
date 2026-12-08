@@ -120,6 +120,7 @@ The second tab analyses a single pasted review for quick demos.
 
 ```bash
 pytest        # 35 tests, uses a fake LLM, runs in <1 s
+pip install ruff && ruff check .   # lint (config in pyproject.toml)
 ```
 
 ## Input Excel

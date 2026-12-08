@@ -30,7 +30,7 @@ class Settings:
             raise ValueError("LLM_TIMEOUT_SECONDS must be positive")
 
     @classmethod
-    def from_env(cls, env_file: str | Path | None = None) -> "Settings":
+    def from_env(cls, env_file: str | Path | None = None) -> Settings:
         """Build settings from the environment. Values in a .env file never override real env vars."""
         load_dotenv(env_file)
         return cls(

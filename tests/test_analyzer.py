@@ -2,7 +2,7 @@ from dataclasses import replace
 
 from conftest import FakeLLM
 
-from review_intelligence.analyzer import ReviewAnalyzer, ReviewInput
+from review_intelligence.analyzer import ReviewAnalyzer
 from review_intelligence.llm import LLMError
 from review_intelligence.schemas import AttributeLevelResult, AttributeSentiment
 
