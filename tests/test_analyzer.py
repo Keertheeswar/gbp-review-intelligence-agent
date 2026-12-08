@@ -84,3 +84,12 @@ def test_analyze_many_preserves_order_and_isolates_failures(taxonomy, level1, le
     assert [r.review.review_id for r in results] == ["R101", "R102", "R103"]
     assert [r.status for r in results] == ["Success", "Failed", "Success"]
     assert sorted(seen) == ["R101", "R102", "R103"]
+
+
+def test_attribute_list_must_be_present() -> None:
+    import pytest
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        AttributeLevelResult.model_validate_json("{}")  # omitted key is rejected (and retried by the client)
+    assert AttributeLevelResult.model_validate_json('{"attributes": []}').attributes == []

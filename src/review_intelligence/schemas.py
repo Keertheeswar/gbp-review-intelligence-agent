@@ -62,4 +62,5 @@ class AttributeSentiment(BaseModel):
 
 
 class AttributeLevelResult(BaseModel):
-    attributes: list[AttributeSentiment] = Field(default_factory=list)
+    # Required on purpose: a reply that omits the key ({}) is rejected and retried, an explicit [] is accepted.
+    attributes: list[AttributeSentiment]
