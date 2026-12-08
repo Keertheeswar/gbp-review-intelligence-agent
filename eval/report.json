@@ -1,0 +1,210 @@
+{
+  "source": "samples/reviews_output.xlsx",
+  "metrics": {
+    "reviews_scored": 16,
+    "sentiment_accuracy": 0.867,
+    "attribute_recall": 0.865,
+    "attribute_sentiment_accuracy": 0.938,
+    "status_accuracy": 1.0,
+    "rating_consistent_rate": 1.0,
+    "misses": 9
+  },
+  "rows": [
+    {
+      "review_id": "R101",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 4,
+      "attributes_found": 4,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R102",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 0,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R103",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R104",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 4,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Delivery|30 Minute Delivery Promise (Positive) not found",
+        "Food Quality|Taste (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "R105",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R106",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Staff Behaviour: Neutral, expected Positive"
+      ]
+    },
+    {
+      "review_id": "R107",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Negative",
+      "sentiment": "Negative",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 2,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R108",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 4,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R109",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 4,
+      "attribute_misses": [
+        "Loan Processing (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "R110",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Negative",
+      "sentiment_ok": false,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R111",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R112",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Negative",
+      "sentiment_ok": false,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Service Quality|Technician Expertise (Positive) not found",
+        "Repair Cost: Neutral, expected Positive"
+      ]
+    },
+    {
+      "review_id": "R113",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 3,
+      "attributes_found": 3,
+      "attribute_misses": [
+        "Cleanliness|Facilities (Positive) not found"
+      ]
+    },
+    {
+      "review_id": "R114",
+      "status": "Partial",
+      "expected_status": "Partial",
+      "expected_sentiment": "Positive",
+      "sentiment": "Positive",
+      "sentiment_ok": true,
+      "attributes_expected": 0,
+      "attributes_found": 0,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R115",
+      "status": "Failed",
+      "expected_status": "Failed",
+      "attributes_expected": 0,
+      "attributes_found": 0,
+      "attribute_misses": []
+    },
+    {
+      "review_id": "R116",
+      "status": "Success",
+      "expected_status": "Success",
+      "expected_sentiment": "Mixed|Negative",
+      "sentiment": "Mixed",
+      "sentiment_ok": true,
+      "attributes_expected": 2,
+      "attributes_found": 3,
+      "attribute_misses": []
+    }
+  ],
+  "misses": [
+    "R104: Delivery|30 Minute Delivery Promise (Positive) not found",
+    "R104: Food Quality|Taste (Positive) not found",
+    "R106: Staff Behaviour: Neutral, expected Positive",
+    "R109: Loan Processing (Positive) not found",
+    "R110: sentiment Negative, expected Mixed",
+    "R112: sentiment Negative, expected Mixed",
+    "R112: Service Quality|Technician Expertise (Positive) not found",
+    "R112: Repair Cost: Neutral, expected Positive",
+    "R113: Cleanliness|Facilities (Positive) not found"
+  ]
+}
