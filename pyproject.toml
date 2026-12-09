@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "httpx>=0.27"]  # httpx: builds fake API responses in tests/test_llm.py
 
 [project.scripts]
 review-intel = "review_intelligence.cli:app"
