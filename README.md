@@ -47,7 +47,8 @@ gbp-review-intelligence-agent/
 ├── eval/golden.yaml            Hand-written expected outcomes for the sample reviews
 ├── eval/semeval/               40 real restaurant review sentences + human labels from SemEval-2014 Task 4 (public ABSA benchmark)
 ├── eval/REPORT.md, dashboard.html  Scores of the committed sample run; tests + lint + eval on one page
-├── scripts/make_sample_input.py · make_semeval_golden.py · dashboard.py
+├── scripts/make_sample_input.py · make_semeval_golden.py · dashboard.py · benchmark_models.py
+├── docs/ENGINEERING_LOG.md     Every defect found during development: symptom, diagnosis, fix, commit
 ├── src/review_intelligence/
 │   ├── config.py     Settings from .env (LLM endpoint, model, retries)
 │   ├── llm.py        OpenAI-compatible client → validated pydantic JSON
@@ -331,7 +332,9 @@ step is visible in the git history.
    read the results without installing a model.
 
 Results of those runs are in the Evaluation section above. Known remaining weaknesses are listed under
-Limitations.
+Limitations, and `docs/ENGINEERING_LOG.md` records every defect with its symptom, diagnosis, fix and commit.
+`scripts/benchmark_models.py` runs the same golden set through several chat models and reports accuracy and
+seconds per review side by side (`eval/benchmark/REPORT.md`).
 
 ## Limitations
 
