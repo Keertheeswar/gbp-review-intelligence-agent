@@ -43,10 +43,13 @@ class Taxonomy:
     brand_attributes: dict[str, tuple[Attribute, ...]] = field(default_factory=dict)
 
     def category_for(self, business_category: str) -> Category:
-        """Match a free-text business category (e.g. 'Multi-speciality Hospital') to a configured category."""
+        """Match a free-text business category (e.g. 'Multi-speciality Hospital') to a configured category.
+
+        Aliases match whole words only: 'bar' must not turn a barber shop into a restaurant.
+        """
         text = (business_category or "").lower()
         for category in self.categories.values():
-            if any(alias in text for alias in category.aliases):
+            if any(re.search(rf"\b{re.escape(alias)}\b", text) for alias in category.aliases):
                 return category
         return self.default
 

@@ -14,7 +14,7 @@
 categories:
   restaurant:
     display_name: Restaurant / Hotel
-    aliases: [restaurant, hotel, cafe, café, food, dining, qsr, bakery, pizza, biryani, bar, canteen, eatery, kitchen, sweets]
+    aliases: [restaurant, hotel, cafe, café, food, dining, qsr, bakery, pizza, biryani, bar, barbeque, barbecue, bbq, grill, canteen, eatery, kitchen, sweets]
     attributes:
       Food:
         - Food Quality
