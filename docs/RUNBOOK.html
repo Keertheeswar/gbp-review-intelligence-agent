@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>GBP Review Intelligence Agent (Agent 3) – runbook</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1.2rem;color:#1f2937;line-height:1.55;background:#fafafa}
+h1{border-bottom:3px solid #2563eb;padding-bottom:.3rem}h2{margin-top:2.4rem;border-bottom:1px solid #e5e7eb;padding-bottom:.25rem}h3{margin-top:1.6rem}
+pre{background:#0f172a;color:#e2e8f0;padding:.9rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.4}
+code{background:#eef2ff;padding:.1rem .3rem;border-radius:4px;font-size:.9em}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.93rem;margin:.6rem 0}th,td{border:1px solid #e5e7eb;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#f1f5f9}
+figure{margin:1.2rem 0;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:.6rem}figure img{max-width:100%;height:auto;display:block;border-radius:4px}
+figcaption{font-size:.9rem;color:#475569;margin-top:.5rem}.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:.6rem .9rem;margin:1rem 0}
+.ok{color:#15803d;font-weight:600}.toc a{display:block;margin:.15rem 0}.step{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:.8rem 1rem;margin:.8rem 0}
+.step b{color:#1d4ed8}.muted{color:#64748b;font-size:.9rem}
+</style></head>
+<body><h1>GBP Review Intelligence Agent (Agent 3)<br><span class="muted">Setup, step-by-step run, UI evidence and traces · generated 2026-12-09</span></h1>
+<p>This page is the operator's guide: how to install, configure and run the agent from the command line and the Streamlit UI, with screenshots and logs from a real run as evidence.</p><div class="toc"><h3>Contents</h3><a href="#s1">1. Setup</a><a href="#s2">2. Run from the command line</a><a href="#s3">3. Run the Streamlit UI (with evidence)</a><a href="#s4">4. Tests, lint and CI</a><a href="#s5">5. Where the traces live</a><a href="#s6">6. Troubleshooting</a></div><h2 id="s1">1. Setup</h2>
+<div class="step"><b>Step 1 · Prerequisites.</b> Python 3.10+ (3.12 used), git, and <a href="https://ollama.com">Ollama</a> for a free local model. No API key is needed. A cloud OpenAI-compatible endpoint works too (step 4).</div>
+<div class="step"><b>Step 2 · Install Ollama and pull the models.</b>
+<pre><code>curl -fsSL https://ollama.com/install.sh | sh     # Linux; macOS/Windows: installer from ollama.com
+ollama pull gemma3:4b                              # chat model, 3.3 GB</code></pre></div>
+<div class="step"><b>Step 3 · Clone and install the package.</b> <code>pyproject.toml</code> is the modern replacement for <code>setup.py</code>: it declares the package under <code>src/</code>, the dependencies, the console script and the pytest/ruff configuration, so <code>pip install -e .</code> gives you the command-line tool. A <code>setup.py</code> file is not needed with pip ≥ 21.
+<pre><code>git clone https://github.com/Keertheeswar/gbp-review-intelligence-agent.git
+cd gbp-review-intelligence-agent
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e &quot;.[dev]&quot;
+review-intel --help</code></pre><p>What <code>pip install -e .</code> reads (<code>pyproject.toml</code>):</p><pre><code>[build-system]
+requires = [&quot;setuptools&gt;=68&quot;]
+build-backend = &quot;setuptools.build_meta&quot;
+
+[project]
+name = &quot;gbp-review-intelligence-agent&quot;
+version = &quot;1.0.0&quot;
+description = &quot;AI review sentiment and attribute-level intelligence agent for Google Business Profile reviews (ProManage assessment, Agent 3)&quot;
+requires-python = &quot;&gt;=3.10&quot;
+dependencies = [
+    &quot;openai&gt;=1.40&quot;,
+    &quot;pydantic&gt;=2.5&quot;,
+    &quot;pandas&gt;=2.0&quot;,
+    &quot;openpyxl&gt;=3.1&quot;,
+    &quot;pyyaml&gt;=6.0&quot;,
+    &quot;typer&gt;=0.12&quot;,
+    &quot;python-dotenv&gt;=1.0&quot;,
+    &quot;streamlit&gt;=1.50&quot;,
+]
+
+[project.optional-dependencies]
+dev = [&quot;pytest&gt;=8.0&quot;, &quot;httpx&gt;=0.27&quot;]  # httpx: builds fake API responses in tests/test_llm.py
+
+[project.scripts]
+review-intel = &quot;review_intelligence.cli:app&quot;
+
+[tool.setuptools.packages.find]
+where = [&quot;src&quot;]
+
+[tool.pytest.ini_options]
+pythonpath = [&quot;src&quot;]
+testpaths = [&quot;tests&quot;]</code></pre></div>
+<div class="step"><b>Step 4 · Configure.</b> Copy <code>.env.example</code> to <code>.env</code>. The defaults point at local Ollama; for a cloud model change three values.
+<pre><code># Any OpenAI-compatible endpoint works. Defaults below are for a local Ollama server.
+LLM_BASE_URL=http://localhost:11434/v1
+LLM_API_KEY=ollama
+LLM_MODEL=gemma3:4b
+LLM_TIMEOUT_SECONDS=600
+LLM_MAX_RETRIES=3
+LLM_MAX_TOKENS=1024
+# object (default: JSON mode + validation/retry) or schema (grammar-enforced; see llm.py for the trade-off)
+LLM_JSON_MODE=object
+LLM_TEMPERATURE=0.2
+
+# Example for OpenAI:
+# LLM_BASE_URL=https://api.openai.com/v1
+# LLM_API_KEY=sk-...
+# LLM_MODEL=gpt-4o-mini
+
+# Exact-match cache of model calls (SQLite). &quot;off&quot; disables it; REDIS_URL switches to a shared Redis cache.
+LLM_CACHE_DB=data/cache.db
+# REDIS_URL=redis://localhost:6379/0</code></pre></div>
+<div class="step"><b>Step 5 · Health check.</b> Confirms the endpoint answers and returns JSON before you spend minutes on a batch.
+<pre><code>$ review-intel check
+OK: gemma3:4b @ http://localhost:11434/v1</code></pre></div>
+<h2 id="s2">2. Run from the command line</h2>
+<div class="step"><b>Step 6 · Analyse a workbook.</b> Input columns: Review ID, Brand Name, Business Name, Business Category, Review Text, Star Rating (+ optional Language, Custom Attributes). Output: four sheets (Review Summary, Attribute Sentiment, Recurring Attributes, Recurring by Location).
+<pre><code>review-intel analyze --input samples/reviews_input.xlsx --output out.xlsx
+# cloud endpoint: add --workers 4 ; local Ollama serves one request at a time</code></pre>
+Real verbose run on three sample reviews (<code>-v</code> shows every model call, retry and reconciliation step; cache switched off so the calls are real):
+<pre><code>Loaded 3 review(s). Model: gemma3:4b @ http://localhost:11434/v1
+[1/3] R101: Success (Mixed, 4 attributes)
+[2/3] R103: Success (Negative, 2 attributes)
+[3/3] R109: Success (Mixed, 3 attributes)
+Done. {&#x27;Success&#x27;: 3, &#x27;Partial&#x27;: 0, &#x27;Failed&#x27;: 0} -&gt; /tmp/claude-1001/s/044805021596/scratchpad/trace_intel_out.xlsx</code></pre></div>
+<div class="step"><b>Step 7 · Score the run against the golden set</b> (no model needed) and build the dashboard.
+<pre><code>review-intel eval --results out.xlsx            # eval/REPORT.md + report.json
+python scripts/dashboard.py --title &quot;Review Intelligence Agent&quot; --report eval/report.json --report eval/semeval/report.json   # eval/dashboard.html</code></pre>
+<pre><code>reviews_scored                 16
+sentiment_accuracy             86.7%
+attribute_recall               86.5%
+attribute_sentiment_accuracy   93.8%
+status_accuracy                100.0%
+rating_consistent_rate         100.0%
+misses                         9
+  miss: R104: Delivery|30 Minute Delivery Promise (Positive) not found
+  miss: R104: Food Quality|Taste (Positive) not found
+  miss: R106: Staff Behaviour: Neutral, expected Positive
+  miss: R109: Loan Processing (Positive) not found
+  miss: R110: sentiment Negative, expected Mixed
+  miss: R112: sentiment Negative, expected Mixed
+  miss: R112: Service Quality|Technician Expertise (Positive) not found
+  miss: R112: Repair Cost: Neutral, expected Positive
+  miss: R113: Cleanliness|Facilities (Positive) not found
+Report -&gt; /tmp/claude-1001/s/044805021596/scratchpad/evaltmp1/REPORT.md
+$ review-intel eval --results samples/reviews_output.xlsx</code></pre></div>
+<div class="step"><b>Step 8 · Compare models</b> (optional, slow): <code>python scripts/benchmark_models.py --models gemma3:4b qwen2.5:7b</code> → <code>eval/benchmark/REPORT.md</code>. Committed result: gemma3:4b 93.3% sentiment at 133 s/review, qwen2.5:7b 73.3% at 195 s.</div>
+<p>All commands:</p><pre><code>                                                                                
+ Usage: review-intel [OPTIONS] COMMAND [ARGS]...                                
+                                                                                
+ AI Review Sentiment &amp; Attribute-Level Intelligence Agent                       
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --verbose  -v      &lt;bool&gt;  Show debug logs                                   │
+│ --help             &lt;bool&gt;  Show this message and exit.                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────╮
+│ analyze  Analyse every review in INPUT and write the four-sheet report to    │
+│          OUTPUT.                                                             │
+│ eval     Score a run output against the golden set (no model needed).        │
+│ check    Verify the LLM endpoint is reachable and returns JSON.              │
+╰──────────────────────────────────────────────────────────────────────────────╯</code></pre><h2 id="s3">3. Run the Streamlit UI (with evidence)</h2>
+<div class="step"><b>Step 9 · Start the UI.</b><pre><code>streamlit run app.py          # opens http://localhost:8501</code></pre>
+Two tabs: bulk Excel analysis with progress and a downloadable report, and a single-review form for quick checks.</div>
+<figure><img src="evidence/ui_01_home_bulk_tab.png" alt="Home: the bulk-analysis tab waiting for an Excel upload." loading="lazy"><figcaption>Home: the bulk-analysis tab waiting for an Excel upload.</figcaption></figure>
+<figure><img src="evidence/ui_02_single_review_form.png" alt="Single-review tab: the brief&#x27;s own example review pre-filled (friendly staff, quick service, unclean waiting area, expensive)." loading="lazy"><figcaption>Single-review tab: the brief&#x27;s own example review pre-filled (friendly staff, quick service, unclean waiting area, expensive).</figcaption></figure>
+<figure><img src="evidence/ui_03_single_review_result.png" alt="Result of the single review: overall Mixed verdict, the level-1 JSON, and one row per attribute with sentiment, confidence, evidence and improvement area." loading="lazy"><figcaption>Result of the single review: overall Mixed verdict, the level-1 JSON, and one row per attribute with sentiment, confidence, evidence and improvement area.</figcaption></figure>
+<figure><img src="evidence/ui_04_bulk_uploaded.png" alt="Bulk tab after uploading a three-row workbook." loading="lazy"><figcaption>Bulk tab after uploading a three-row workbook.</figcaption></figure>
+<figure><img src="evidence/ui_05_bulk_progress.png" alt="Progress bar while the model works through the rows (about two minutes per review on CPU)." loading="lazy"><figcaption>Progress bar while the model works through the rows (about two minutes per review on CPU).</figcaption></figure>
+<figure><img src="evidence/ui_06_bulk_result.png" alt="Bulk result: metrics, download button and the four report sheets as tables." loading="lazy"><figcaption>Bulk result: metrics, download button and the four report sheets as tables.</figcaption></figure>
+<figure><img src="evidence/ui_07_bulk_sheet_attribute.png" alt="Attribute Sentiment sheet: one row per attribute found, with sentiment, confidence, evidence quote and recommended improvement." loading="lazy"><figcaption>Attribute Sentiment sheet: one row per attribute found, with sentiment, confidence, evidence quote and recommended improvement.</figcaption></figure>
+<figure><img src="evidence/ui_07_bulk_sheet_recurring.png" alt="Recurring Attributes sheet: positive and negative counts per attribute across the reviews." loading="lazy"><figcaption>Recurring Attributes sheet: positive and negative counts per attribute across the reviews.</figcaption></figure><h2 id="s4">4. Tests, lint and CI</h2>
+<pre><code>pytest -q         # 78 tests, fake model, under two seconds
+ruff check .      # lint
+pip-audit -r requirements.txt   # dependency vulnerabilities</code></pre>
+<pre><code>........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 0.88s
+All checks passed!</code></pre>
+<p>The same three steps run on GitHub Actions for every push (<code>.github/workflows/ci.yml</code>). Latest run: <a href="https://github.com/Keertheeswar/gbp-review-intelligence-agent/actions">Actions tab</a> (green on the current head).</p><h2 id="s5">5. Where the traces live</h2>
+<table><tr><th>Trace</th><th>Location</th><th>What it shows</th></tr>
+<tr><td>Per-row trail</td><td><code>samples/reviews_output.xlsx</code> → Status, Error Details, Processing Date, Rating Consistency, per-attribute confidence and evidence</td><td>Why each row ended as it did</td></tr>
+<tr><td>Verbose CLI log</td><td><code>docs/evidence/trace_cli_analyze_verbose.log</code></td><td>Every model call, JSON retry and reconciliation decision</td></tr>
+<tr><td>Golden-set score</td><td><code>eval/REPORT.md</code>, <code>eval/semeval/REPORT.md</code></td><td>Accuracy per metric and every miss</td></tr>
+<tr><td>Model benchmark</td><td><code>eval/benchmark/REPORT.md</code> + per-model workbooks</td><td>Accuracy and seconds per review per model</td></tr>
+<tr><td>Dashboard</td><td><code>eval/dashboard.html</code></td><td>Tests, lint and evaluation on one page</td></tr>
+<tr><td>Defect history</td><td><code>docs/ENGINEERING_LOG.md</code></td><td>Each defect: symptom, diagnosis, fix, commit</td></tr>
+<tr><td>Readiness</td><td><code>docs/PRODUCTION_READINESS.md</code></td><td>Security, idempotency, caching, resilience, observability</td></tr></table><h2 id="s6">6. Troubleshooting</h2>
+<table><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>review-intel check</code> fails with connection error</td><td>Ollama not running</td><td><code>ollama serve</code> (or start the desktop app), then retry</td></tr>
+<tr><td>First review takes several minutes</td><td>Model loading into RAM</td><td>Normal once; later reviews take about two minutes each on CPU</td></tr>
+<tr><td><code>Status = Failed</code> with a JSON validation message</td><td>Model could not produce the schema after retries</td><td>Re-run the file (only failed rows cost model calls with the cache on) or switch <code>LLM_MODEL</code></td></tr>
+<tr><td>Hindi/Tamil text analysed poorly</td><td>Small model limitation</td><td>Use <code>gemma3:4b</code> (default) or a cloud model; <code>qwen2.5:7b</code> is known to mangle Indic scripts</td></tr>
+<tr><td>Want a clean re-run with real model calls</td><td>Exact-match cache serving old answers</td><td><code>LLM_CACHE_DB=off</code> or delete <code>data/cache.db</code></td></tr></table>
+<p class="muted">Verbose CLI logs are shown without the HTTP wire-level lines; the complete files are in <code>docs/evidence/</code>. Every screenshot and log in this page was captured from a real run on the developer machine (12-core CPU, no GPU, Ollama + <code>gemma3:4b</code>). Paths are relative to the repository root.</p></body></html>

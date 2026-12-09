@@ -50,6 +50,7 @@ gbp-review-intelligence-agent/
 ├── scripts/make_sample_input.py · make_semeval_golden.py · dashboard.py · benchmark_models.py
 ├── docs/ENGINEERING_LOG.md     Every defect found during development: symptom, diagnosis, fix, commit
 ├── docs/PRODUCTION_READINESS.md Security, idempotency, caching, resilience, observability: status and gaps
+├── docs/RUNBOOK.html           Step-by-step setup and run guide with screenshots of the UI in use and real run traces (docs/evidence/)
 ├── .github/workflows/ci.yml    Lint, tests and dependency audit on every push · requirements.lock: tested versions
 ├── src/review_intelligence/
 │   ├── config.py     Settings from .env (LLM endpoint, model, retries, cache)
@@ -68,6 +69,8 @@ gbp-review-intelligence-agent/
 ```
 
 ## Setup
+
+A fuller operator's guide with screenshots and logs from a real run is in `docs/RUNBOOK.html` (open it in a browser).
 
 Requires Python 3.10+.
 

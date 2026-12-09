@@ -1,0 +1,18 @@
+reviews_scored                 16
+sentiment_accuracy             86.7%
+attribute_recall               86.5%
+attribute_sentiment_accuracy   93.8%
+status_accuracy                100.0%
+rating_consistent_rate         100.0%
+misses                         9
+  miss: R104: Delivery|30 Minute Delivery Promise (Positive) not found
+  miss: R104: Food Quality|Taste (Positive) not found
+  miss: R106: Staff Behaviour: Neutral, expected Positive
+  miss: R109: Loan Processing (Positive) not found
+  miss: R110: sentiment Negative, expected Mixed
+  miss: R112: sentiment Negative, expected Mixed
+  miss: R112: Service Quality|Technician Expertise (Positive) not found
+  miss: R112: Repair Cost: Neutral, expected Positive
+  miss: R113: Cleanliness|Facilities (Positive) not found
+Report -> /tmp/claude-1001/s/044805021596/scratchpad/evaltmp1/REPORT.md
+$ review-intel eval --results samples/reviews_output.xlsx

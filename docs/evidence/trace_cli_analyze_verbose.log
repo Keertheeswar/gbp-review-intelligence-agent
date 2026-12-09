@@ -1,0 +1,99 @@
+Loaded 3 review(s). Model: gemma3:4b @ http://localhost:11434/v1
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.connection: connect_tcp.started host='localhost' port=11434 local_address=None timeout=600.0 socket_options=None
+DEBUG httpcore2.connection: connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x758165b16030>
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:47:06 GMT'), (b'Content-Length', b'1814')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:48:37 GMT'), (b'Content-Length', b'1602')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+[1/3] R101: Success (Mixed, 4 attributes)
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:49:43 GMT'), (b'Content-Length', b'1602')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:50:55 GMT'), (b'Content-Length', b'991')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+[2/3] R103: Success (Negative, 2 attributes)
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:52:00 GMT'), (b'Content-Length', b'1786')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+DEBUG openai._base_client: Building HTTP request: method=POST retries_taken=0
+DEBUG openai._base_client: Sending HTTP Request: POST
+DEBUG httpcore2.http11: send_request_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_headers.complete
+DEBUG httpcore2.http11: send_request_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: send_request_body.complete
+DEBUG httpcore2.http11: receive_response_headers.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Date', b'Wed, 09 Dec 2026 10:53:25 GMT'), (b'Content-Length', b'1333')])
+INFO httpx2: HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+DEBUG httpcore2.http11: receive_response_body.started request=<Request [b'POST']>
+DEBUG httpcore2.http11: receive_response_body.complete
+DEBUG httpcore2.http11: response_closed.started
+DEBUG httpcore2.http11: response_closed.complete
+DEBUG openai._base_client: HTTP Response: POST 200
+DEBUG openai._base_client: request_id: None
+[3/3] R109: Success (Mixed, 3 attributes)
+Done. {'Success': 3, 'Partial': 0, 'Failed': 0} -> /tmp/claude-1001/s/044805021596/scratchpad/trace_intel_out.xlsx
+DEBUG httpcore2.connection: close.started
+DEBUG httpcore2.connection: close.complete
