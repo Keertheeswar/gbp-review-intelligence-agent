@@ -61,7 +61,7 @@ gbp-review-intelligence-agent/
 │   ├── excel_io.py   Excel reading/validation and 4-sheet report writing
 │   ├── evaluation.py Golden-set scoring (sentiment accuracy, attribute recall, attribute sentiment accuracy)
 │   └── cli.py        `review-intel analyze` / `eval` / `check`
-└── tests/            46 unit tests (no LLM needed)
+└── tests/            74 unit tests (no LLM needed)
 ```
 
 ## Setup
@@ -125,7 +125,7 @@ The second tab analyses a single pasted review for quick demos.
 ### Tests
 
 ```bash
-pytest        # 46 tests, uses a fake LLM, runs in <1 s
+pytest        # 74 tests, uses a fake LLM, runs in <1 s
 pip install ruff && ruff check .   # lint (config in pyproject.toml)
 ```
 
@@ -263,7 +263,7 @@ instead of being lost.
 │ · typographic-quote repair · connection retries with back-off                              │
 └────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌──────────────── configuration ─────────────┐  ┌──────────────── quality ──────────────────────┐
-│ .env (endpoint, model, timeout, retries)   │  │ tests/ (46, FakeLLM) · eval/golden.yaml        │
+│ .env (endpoint, model, timeout, retries)   │  │ tests/ (74, FakeLLM) · eval/golden.yaml        │
 │ config/attributes.yaml (taxonomy, brands)  │  │ eval/semeval (public benchmark) · evaluation.py│
 └────────────────────────────────────────────┘  │ scripts/dashboard.py → eval/dashboard.html     │
                                                 └────────────────────────────────────────────────┘
@@ -282,7 +282,7 @@ review and recorded as `Failed` with the reason, so one bad review never stops t
 | `llm.py` | 175 | OpenAI-compatible client; validated JSON completions; retries, token cap, JSON repair | `test_llm.py` (13) |
 | `analyzer.py` | 170 | Two-level analysis, status/error isolation, batch runner with optional workers | `test_analyzer.py` (9) |
 | `excel_io.py` | 173 | Input validation (blank/duplicate ids), 4-sheet report, formula-injection-safe cells | `test_excel_and_aggregate.py`, `test_safety.py` |
-| `taxonomy.py` | 109 | YAML taxonomy, category alias matching, brand and per-review custom attributes | `test_taxonomy.py` (5) |
+| `taxonomy.py` | 112 | YAML taxonomy, whole-word category alias matching, brand and per-review custom attributes | `test_taxonomy.py` (5), `test_category_matrix.py` (29) |
 | `evaluation.py` | 106 | Golden-set scoring: sentiment, attribute recall, attribute sentiment, status | `test_evaluation.py` (3) |
 | `prompts.py` | 75 | System role (brief §3E), level-1 and level-2 prompts, untrusted-input framing | covered through `test_analyzer.py` |
 | `schemas.py` | 66 | Pydantic models the LLM must satisfy | validated in every analyzer test |
@@ -292,7 +292,7 @@ review and recorded as `Failed` with the reason, so one bad review never stops t
 | `cli.py` | 79 | `analyze`, `eval`, `check` commands | smoke-tested in the live runs |
 | `app.py` | — | Streamlit UI over the same functions | manual |
 
-Total: about 1,100 lines of source, 46 tests that run in under a second, and no agent framework.
+Total: about 1,100 lines of source, 74 tests that run in under two seconds, and no agent framework.
 
 ## How it was built
 
