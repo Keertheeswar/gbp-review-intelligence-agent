@@ -19,6 +19,7 @@ from typing import Protocol, TypeVar
 from openai import APIConnectionError, APIError, APIStatusError, BadRequestError, OpenAI
 from pydantic import BaseModel, ValidationError
 
+from .cache import CompletionCache, cache_key
 from .config import Settings
 
 log = logging.getLogger(__name__)
@@ -102,8 +103,9 @@ def extract_json(text: str) -> str:
 class LLMClient:
     """Thin wrapper over the OpenAI SDK that always returns schema-validated objects."""
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, cache: CompletionCache | None = None, uncached: tuple[type, ...] = ()) -> None:
         self.settings = settings
+        self._cache, self._uncached = cache, uncached  # schemas in ``uncached`` (reply drafts) always go to the model
         self._schema_enforced = settings.json_mode == "schema"  # switched off for endpoints that reject json_schema
         self._client = OpenAI(
             base_url=settings.base_url,
@@ -121,11 +123,21 @@ class LLMClient:
                                           f"(placeholders describe each field; the JSON schema is {json.dumps(json_schema, separators=(',', ':'))}):\n{shape}"},
             {"role": "user", "content": user},
         ]
+        key = self._key("chat", schema.__name__, json_schema, messages) if schema not in self._uncached else None
+        cached = self._cache.get(key) if key and self._cache is not None else None
+        if cached is not None:
+            try:
+                return schema.model_validate_json(cached)
+            except ValidationError:
+                pass  # the schema changed since the entry was written: ask the model again
         last_error: Exception | None = None
         for attempt in range(1, self.settings.max_retries + 1):
             try:
                 text = self._chat(messages, schema.__name__, json_schema)
-                return schema.model_validate_json(extract_json(text))
+                result = schema.model_validate_json(extract_json(text))
+                if key and self._cache is not None:
+                    self._cache.set(key, result.model_dump_json())
+                return result
             except (ValidationError, ValueError) as exc:
                 last_error = exc
                 log.warning("Invalid JSON from model (attempt %s/%s): %s", attempt, self.settings.max_retries, exc)
@@ -140,6 +152,10 @@ class LLMClient:
                 log.warning("LLM API error (attempt %s/%s): %s", attempt, self.settings.max_retries, exc)
                 self._backoff(attempt)
         raise LLMError(f"model '{self.settings.model}' failed after {self.settings.max_retries} attempts: {last_error}") from last_error
+
+    def _key(self, kind: str, *parts: object) -> str:
+        s = self.settings
+        return cache_key(kind, s.model, s.temperature, s.json_mode, s.max_tokens, *parts)
 
     def _backoff(self, attempt: int) -> None:
         """Exponential backoff between attempts; no sleep after the last one."""

@@ -9,6 +9,7 @@ import pandas as pd
 import typer
 
 from .analyzer import ReviewAnalysis, ReviewAnalyzer
+from .cache import open_cache
 from .config import DEFAULT_GOLDEN_PATH, DEFAULT_TAXONOMY_PATH, Settings
 from .evaluation import evaluate, load_golden, write_report
 from .excel_io import read_reviews, write_results
@@ -33,7 +34,7 @@ def analyze(
 ) -> None:
     """Analyse every review in INPUT and write the four-sheet report to OUTPUT."""
     settings = Settings.from_env(env_file)
-    analyzer = ReviewAnalyzer(LLMClient(settings), load_taxonomy(config))
+    analyzer = ReviewAnalyzer(LLMClient(settings, cache=open_cache(settings.cache_path, settings.redis_url)), load_taxonomy(config))
     reviews = read_reviews(input)
     typer.echo(f"Loaded {len(reviews)} review(s). Model: {settings.model} @ {settings.base_url}")
 

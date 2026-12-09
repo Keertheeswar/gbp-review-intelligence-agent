@@ -49,8 +49,11 @@ gbp-review-intelligence-agent/
 ├── eval/REPORT.md, dashboard.html  Scores of the committed sample run; tests + lint + eval on one page
 ├── scripts/make_sample_input.py · make_semeval_golden.py · dashboard.py · benchmark_models.py
 ├── docs/ENGINEERING_LOG.md     Every defect found during development: symptom, diagnosis, fix, commit
+├── docs/PRODUCTION_READINESS.md Security, idempotency, caching, resilience, observability: status and gaps
+├── .github/workflows/ci.yml    Lint, tests and dependency audit on every push · requirements.lock: tested versions
 ├── src/review_intelligence/
-│   ├── config.py     Settings from .env (LLM endpoint, model, retries)
+│   ├── config.py     Settings from .env (LLM endpoint, model, retries, cache)
+│   ├── cache.py      Exact-match cache of model calls (SQLite, or Redis via REDIS_URL): a re-run makes no model calls
 │   ├── llm.py        OpenAI-compatible client → validated pydantic JSON
 │   ├── schemas.py    ReviewLevelResult, AttributeSentiment, AttributeLevelResult
 │   ├── taxonomy.py   YAML taxonomy loading, category matching, brand/custom merge
@@ -61,7 +64,7 @@ gbp-review-intelligence-agent/
 │   ├── excel_io.py   Excel reading/validation and 4-sheet report writing
 │   ├── evaluation.py Golden-set scoring (sentiment accuracy, attribute recall, attribute sentiment accuracy)
 │   └── cli.py        `review-intel analyze` / `eval` / `check`
-└── tests/            74 unit tests (no LLM needed)
+└── tests/            78 unit tests (no LLM needed)
 ```
 
 ## Setup
@@ -125,7 +128,7 @@ The second tab analyses a single pasted review for quick demos.
 ### Tests
 
 ```bash
-pytest        # 74 tests, uses a fake LLM, runs in <1 s
+pytest        # 78 tests, uses a fake LLM, runs in <1 s
 pip install ruff && ruff check .   # lint (config in pyproject.toml)
 ```
 
@@ -263,7 +266,7 @@ instead of being lost.
 │ · typographic-quote repair · connection retries with back-off                              │
 └────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌──────────────── configuration ─────────────┐  ┌──────────────── quality ──────────────────────┐
-│ .env (endpoint, model, timeout, retries)   │  │ tests/ (74, FakeLLM) · eval/golden.yaml        │
+│ .env (endpoint, model, timeout, retries)   │  │ tests/ (78, FakeLLM) · eval/golden.yaml        │
 │ config/attributes.yaml (taxonomy, brands)  │  │ eval/semeval (public benchmark) · evaluation.py│
 └────────────────────────────────────────────┘  │ scripts/dashboard.py → eval/dashboard.html     │
                                                 └────────────────────────────────────────────────┘
@@ -292,7 +295,7 @@ review and recorded as `Failed` with the reason, so one bad review never stops t
 | `cli.py` | 79 | `analyze`, `eval`, `check` commands | smoke-tested in the live runs |
 | `app.py` | — | Streamlit UI over the same functions | manual |
 
-Total: about 1,100 lines of source, 74 tests that run in under two seconds, and no agent framework.
+Total: about 1,100 lines of source, 78 tests that run in under two seconds, and no agent framework.
 
 ## How it was built
 

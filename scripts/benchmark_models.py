@@ -34,7 +34,7 @@ METRICS = ("sentiment_accuracy", "attribute_recall", "attribute_sentiment_accura
 def benchmark(model: str, input_path: Path, out_dir: Path, golden: dict) -> dict:
     """Analyse every review with one model; return accuracy metrics and timing."""
     settings = replace(Settings.from_env(), model=model)
-    analyzer = ReviewAnalyzer(LLMClient(settings), load_taxonomy(DEFAULT_TAXONOMY_PATH))
+    analyzer = ReviewAnalyzer(LLMClient(settings), load_taxonomy(DEFAULT_TAXONOMY_PATH))  # no cache: the benchmark measures real calls
     reviews = read_reviews(input_path)
     seconds: list[float] = []
     results = []

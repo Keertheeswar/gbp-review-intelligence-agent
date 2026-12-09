@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from review_intelligence.analyzer import ReviewAnalyzer, ReviewInput
+from review_intelligence.cache import open_cache
 from review_intelligence.config import DEFAULT_TAXONOMY_PATH, Settings
 from review_intelligence.excel_io import build_sheets, read_reviews, write_results
 from review_intelligence.llm import LLMClient
@@ -18,7 +19,8 @@ st.set_page_config(page_title="Review Intelligence Agent", page_icon="📊", lay
 
 @st.cache_resource
 def get_analyzer() -> ReviewAnalyzer:
-    return ReviewAnalyzer(LLMClient(Settings.from_env()), load_taxonomy(DEFAULT_TAXONOMY_PATH))
+    settings = Settings.from_env()
+    return ReviewAnalyzer(LLMClient(settings, cache=open_cache(settings.cache_path, settings.redis_url)), load_taxonomy(DEFAULT_TAXONOMY_PATH))
 
 
 settings = Settings.from_env()
