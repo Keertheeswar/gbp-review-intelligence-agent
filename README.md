@@ -237,6 +237,102 @@ instead of being lost.
 - **No secrets in the repo.** `.env` is git-ignored; the API key is only sent to the configured endpoint.
 - **Failure isolation.** A model error on one review never aborts the batch or leaks into another row.
 
+## Architecture
+
+```
+┌──────────────── interfaces ────────────────┐
+│  cli.py  (review-intel analyze/eval/check) │   app.py (Streamlit: bulk Excel + single review)
+└──────────────────────┬─────────────────────┘
+                       ▼
+┌──────────────── pipeline (pure Python, unit-tested) ───────────────────────────────────────┐
+│ excel_io.read_reviews ─▶ analyzer.ReviewAnalyzer.analyze (per review, independent) ─▶ excel_io.write_results
+│                              │                                                             │
+│                              ├─ rating.py        stars → implied sentiment (star-only rows)│
+│                              ├─ level 1          prompts.review_level_prompt ─▶ llm ─▶ ReviewLevelResult
+│                              ├─ taxonomy.resolve category aliases + brand + custom attrs   │
+│                              ├─ level 2          prompts.attribute_level_prompt(summary, taxonomy) ─▶ llm ─▶ AttributeLevelResult
+│                              ├─ rating.py        text sentiment vs stars → Rating Consistency
+│                              └─ status           Success / Partial / Failed + Error Details │
+│ aggregate.py: recurring attributes, brand-wide and per location (sheets 3 and 4)            │
+└───────────────────────────────────────────────┬────────────────────────────────────────────┘
+                                                ▼
+┌──────────────── LLM client (llm.py) ───────────────────────────────────────────────────────┐
+│ OpenAI SDK → any /v1 endpoint (Ollama by default) · JSON-object mode + pydantic validation  │
+│ · example shape in the prompt · validation error fed back, up to N retries · token cap      │
+│ · typographic-quote repair · connection retries with back-off                              │
+└────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────── configuration ─────────────┐  ┌──────────────── quality ──────────────────────┐
+│ .env (endpoint, model, timeout, retries)   │  │ tests/ (46, FakeLLM) · eval/golden.yaml        │
+│ config/attributes.yaml (taxonomy, brands)  │  │ eval/semeval (public benchmark) · evaluation.py│
+└────────────────────────────────────────────┘  │ scripts/dashboard.py → eval/dashboard.html     │
+                                                └────────────────────────────────────────────────┘
+```
+
+Control flow per review: read and validate the row → if the text is empty, derive sentiment from the
+stars and mark `Partial` → level-1 call → resolve the taxonomy for the category → level-2 call with the
+level-1 summary as context → reconcile attribute ids against the taxonomy (unknown ones become
+`Other`) → cross-check text sentiment against the stars → write the row. Any exception is caught per
+review and recorded as `Failed` with the reason, so one bad review never stops the batch.
+
+## Component breakdown
+
+| Module | Lines | Responsibility | Tests |
+|---|---|---|---|
+| `llm.py` | 175 | OpenAI-compatible client; validated JSON completions; retries, token cap, JSON repair | `test_llm.py` (13) |
+| `analyzer.py` | 170 | Two-level analysis, status/error isolation, batch runner with optional workers | `test_analyzer.py` (9) |
+| `excel_io.py` | 173 | Input validation (blank/duplicate ids), 4-sheet report, formula-injection-safe cells | `test_excel_and_aggregate.py`, `test_safety.py` |
+| `taxonomy.py` | 109 | YAML taxonomy, category alias matching, brand and per-review custom attributes | `test_taxonomy.py` (5) |
+| `evaluation.py` | 106 | Golden-set scoring: sentiment, attribute recall, attribute sentiment, status | `test_evaluation.py` (3) |
+| `prompts.py` | 75 | System role (brief §3E), level-1 and level-2 prompts, untrusted-input framing | covered through `test_analyzer.py` |
+| `schemas.py` | 66 | Pydantic models the LLM must satisfy | validated in every analyzer test |
+| `aggregate.py` | 53 | Recurring attributes across reviews and per location | `test_excel_and_aggregate.py` (6) |
+| `config.py` | 52 | Settings from `.env` | `test_llm.py` |
+| `rating.py` | 30 | Star-implied sentiment, text-vs-stars consistency | `test_rating.py` (5) |
+| `cli.py` | 79 | `analyze`, `eval`, `check` commands | smoke-tested in the live runs |
+| `app.py` | — | Streamlit UI over the same functions | manual |
+
+Total: about 1,100 lines of source, 46 tests that run in under a second, and no agent framework.
+
+## How it was built
+
+The work ran from the evening of 8 December to the morning of 9 December 2026, in this order. Each
+step is visible in the git history.
+
+1. **Requirement analysis.** Every bullet of the brief's Agent 3 section was turned into a row of the
+   coverage table above before any code was written, so nothing was left to interpretation later.
+2. **Domain research.** ProManage's public product (multi-location brands, Indian verticals, theme-level
+   review grouping) shaped the data model (Brand → Location → Review), the per-location recurring
+   attribute sheet and the sample data (bank, pharmacy, hospital, QSR, auto service, Tamil and Hindi).
+3. **Design decisions.** Local Ollama through the OpenAI SDK so the prototype runs with no key; typed
+   JSON validated by pydantic instead of free text; two sequential LLM calls as the brief describes; all
+   deterministic logic (taxonomy, reconciliation, aggregation, Excel) in plain code so it can be unit-tested.
+4. **Build and test.** Modules were written bottom-up (client → schemas → taxonomy → prompts → analyzer →
+   Excel → CLI → Streamlit) with tests at each layer using a fake LLM. A review pass then hardened input
+   handling, retries and exception chaining, and ruff was made clean.
+5. **First live runs** with `qwen2.5:7b` found the first real defects: the model mangled Hindi and Tamil
+   text and was slow on CPU. `gemma3:4b` read both scripts correctly and ran twice as fast, so it became
+   the default.
+6. **Model-behaviour defects fixed in code, not by hand-editing output.**
+   - Under grammar-constrained JSON, gemma closed strings with typographic quotes, so a string never
+     ended and one call ran for almost ten minutes. Fix: JSON-object mode by default, a per-completion
+     token cap, and a repair step that fixes typographic quotes in delimiter positions before validation.
+   - The model sometimes echoed the JSON schema instead of filling it. Fix: the prompt shows an example
+     of the expected shape, and every correction message repeats it.
+   - Speed praise ("served within minutes") was labelled Negative for the waiting-time attribute. Fix: an
+     explicit prompt rule.
+7. **Evaluation harness.** A hand-written golden set for the 16 sample reviews, then a sample of the
+   public SemEval-2014 Task 4 restaurant gold set (real reviews with human aspect labels) so the scores
+   are not only against our own expectations. The `eval` command scores any run; the dashboard script puts
+   tests, lint and evaluation on one page.
+8. **Security pass.** Untrusted-input framing in the system prompt, a prompt-injection review in the
+   sample set and golden file, formula-safe Excel cells, no secrets in the repo.
+9. **Final runs and commit.** The sample set (16 reviews) and the SemEval sample (40 sentences) were run
+   with the final code and model; their outputs, reports and dashboard are committed so a reviewer can
+   read the results without installing a model.
+
+Results of those runs are in the Evaluation section above. Known remaining weaknesses are listed under
+Limitations.
+
 ## Limitations
 
 - Confidence scores are model self-estimates, not calibrated probabilities (as the brief itself notes).
