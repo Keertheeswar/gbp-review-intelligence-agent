@@ -55,7 +55,7 @@ def read_reviews(source: str | Path | IO[bytes]) -> list[ReviewInput]:
 
 def _load_sheet(source: str | Path | IO[bytes]) -> pd.DataFrame:
     """Read the first sheet, normalise headers, drop blank rows and validate the Review ID column."""
-    frame = pd.read_excel(source, dtype=str).dropna(how="all")  # blank rows left by hand-editing are ignored
+    frame = pd.read_excel(source, dtype=str, keep_default_na=False).replace("", pd.NA).dropna(how="all")  # blank rows left by hand-editing are ignored
     frame.columns = [str(c).strip().lower() for c in frame.columns]
     duplicate_headers = sorted(c for c, n in Counter(frame.columns).items() if n > 1)
     if duplicate_headers:

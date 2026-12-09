@@ -29,6 +29,10 @@ bulk_tab, single_tab = st.tabs(["Bulk analysis (Excel)", "Single review"])
 
 with bulk_tab:
     uploaded = st.file_uploader("Input Excel (columns: Review ID, Review Text, Brand Name, Business Name, Business Category, ...)", type=["xlsx"])
+    if uploaded and st.session_state.get("uploaded_id") != uploaded.file_id:  # a new file: previous results no longer apply
+        st.session_state["uploaded_id"] = uploaded.file_id
+        st.session_state.pop("sheets", None)
+        st.session_state.pop("report", None)
     if uploaded and st.button("Analyse reviews", type="primary"):
         try:
             reviews = read_reviews(uploaded)

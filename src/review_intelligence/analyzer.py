@@ -7,6 +7,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
+from threading import Lock
 from typing import Literal
 
 from .llm import JsonLLM
@@ -121,11 +122,15 @@ class ReviewAnalyzer:
     ) -> list[ReviewAnalysis]:
         """Analyse reviews (optionally in parallel) and return results in input order."""
         results: list[ReviewAnalysis | None] = [None] * len(reviews)
+        done, lock = 0, Lock()
 
         def run(index: int) -> None:
+            nonlocal done
             results[index] = self.analyze(reviews[index])
-            if on_progress:
-                on_progress(index + 1, len(reviews), results[index])  # type: ignore[arg-type]
+            with lock:
+                done += 1
+                if on_progress:
+                    on_progress(done, len(reviews), results[index])  # type: ignore[arg-type]
 
         if workers <= 1:
             for i in range(len(reviews)):
