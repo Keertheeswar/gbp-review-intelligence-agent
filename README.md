@@ -314,8 +314,18 @@ step is visible in the git history.
    Excel → CLI → Streamlit) with tests at each layer using a fake LLM. A review pass then hardened input
    handling, retries and exception chaining, and ruff was made clean.
 5. **First live runs** with `qwen2.5:7b` found the first real defects: the model mangled Hindi and Tamil
-   text and was slow on CPU. `gemma3:4b` read both scripts correctly and ran twice as fast, so it became
-   the default.
+   text and was slow on CPU. `gemma3:4b` read both scripts correctly and ran faster, so it became the
+   default. The choice was later measured on the full golden set with `scripts/benchmark_models.py`
+   (`eval/benchmark/REPORT.md`, same input, same settings, CPU only):
+
+   | Model | Per review | Total (16) | Sentiment | Attribute recall | Attribute sentiment |
+   |---|---|---|---|---|---|
+   | `gemma3:4b` | 133 s | 35.6 min | 93.3% | 86.5% | 100% |
+   | `qwen2.5:7b` | 195 s | 52.0 min | 73.3% | 86.5% | 100% |
+
+   Both find the same attributes with the same polarity; qwen loses on the overall verdict (it called the
+   Hindi loan review Positive and the Tamil bank review Mixed, where the text and the golden set say Mixed and
+   Negative) and takes half as long again.
 6. **Model-behaviour defects fixed in code, not by hand-editing output.**
    - Under grammar-constrained JSON, gemma closed strings with typographic quotes, so a string never
      ended and one call ran for almost ten minutes. Fix: JSON-object mode by default, a per-completion

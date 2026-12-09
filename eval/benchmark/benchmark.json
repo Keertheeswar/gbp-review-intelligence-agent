@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T12:44:00",
+  "generated": "2026-12-09T13:36:00",
   "input": "/home/keertheeswarp/work/PM_POC/gbp-review-intelligence-agent/samples/reviews_input.xlsx",
   "runs": [
     {
@@ -17,6 +17,22 @@
       },
       "misses": 6,
       "output": "eval/benchmark/output_gemma3_4b.xlsx"
+    },
+    {
+      "model": "qwen2.5:7b",
+      "reviews": 16,
+      "total_seconds": 3119.4,
+      "seconds_per_review": 195.0,
+      "slowest_review_seconds": 332.3,
+      "failed": 1,
+      "metrics": {
+        "sentiment_accuracy": 0.733,
+        "attribute_recall": 0.865,
+        "attribute_sentiment_accuracy": 1.0,
+        "status_accuracy": 1.0
+      },
+      "misses": 9,
+      "output": "eval/benchmark/output_qwen2.5_7b.xlsx"
     }
   ]
 }
