@@ -62,7 +62,7 @@ def benchmark(model: str, input_path: Path, out_dir: Path, golden: dict) -> dict
 
 def write_report(rows: list[dict], out_dir: Path, input_path: Path) -> Path:
     """Write benchmark.json and a Markdown comparison table."""
-    (out_dir / "benchmark.json").write_text(json.dumps({"generated": datetime.now().isoformat(timespec="seconds"), "input": str(input_path), "runs": rows}, indent=2))
+    (out_dir / "benchmark.json").write_text(json.dumps({"generated": datetime.now().isoformat(timespec="seconds"), "input": str(input_path), "runs": rows}, indent=2), encoding="utf-8")
     lines = [
         "# Model benchmark", "",
         f"Same input (`{input_path}`), same settings, scored against `eval/golden.yaml`. Generated {datetime.now():%Y-%m-%d %H:%M}.", "",
@@ -77,7 +77,7 @@ def write_report(rows: list[dict], out_dir: Path, input_path: Path) -> Path:
         )
     lines += ["", "Per-model outputs: " + ", ".join(f"`{r['output']}`" for r in rows) + ".", ""]
     path = out_dir / "REPORT.md"
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 

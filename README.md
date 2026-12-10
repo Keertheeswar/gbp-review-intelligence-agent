@@ -74,17 +74,19 @@ A fuller operator's guide with screenshots and logs from a real run is in `docs/
 
 Requires Python 3.10+.
 
+Runs on Linux, macOS and Windows (pure Python; CI tests every push on Ubuntu and Windows).
+
 ```bash
 git clone <this repo> && cd gbp-review-intelligence-agent
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate     # Windows: python -m venv .venv && .venv\Scripts\activate
 pip install -e .
-cp .env.example .env
+cp .env.example .env                                     # Windows: copy .env.example .env
 ```
 
 ### Option A — local, free: Ollama (default)
 
 ```bash
-curl -fsSL https://ollama.com/install.sh | sh     # https://ollama.com/download
+curl -fsSL https://ollama.com/install.sh | sh     # Windows/macOS: installer at https://ollama.com/download
 ollama pull gemma3:4b                               # ~3.3 GB, runs on CPU (8 GB RAM is enough)
 ollama serve                                         # if not already running as a service
 review-intel check                                   # -> OK: gemma3:4b @ http://localhost:11434/v1
